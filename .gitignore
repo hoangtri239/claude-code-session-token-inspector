@@ -1,0 +1,4 @@
+*.vsix
+release/
+node_modules/
+NHIEM-VU.md

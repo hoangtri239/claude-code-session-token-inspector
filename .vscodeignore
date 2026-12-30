@@ -1,0 +1,7 @@
+scripts/**
+release/**
+*.vsix
+.gitignore
+.vscodeignore
+docs/images/**
+NHIEM-VU.md

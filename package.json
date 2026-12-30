@@ -1,0 +1,130 @@
+{
+  "name": "claude-code-session-token-inspector",
+  "displayName": "Claude Code Session Token Inspector · by viettel.trihm",
+  "description": "See tokens, cache state and estimated cost of every Claude Code session, prompt and API call. Free, local only. By viettel.trihm (Hoàng Minh Trí).",
+  "version": "1.0.0",
+  "publisher": "trihm",
+  "author": {
+    "name": "Hoàng Minh Trí",
+    "email": "hoangtri239@gmail.com"
+  },
+  "license": "MIT",
+  "pricing": "Free",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#05060f",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "AI",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "token",
+    "token usage",
+    "cost",
+    "session",
+    "inspector",
+    "prompt cache",
+    "context window",
+    "compact",
+    "viettel.trihm",
+    "trihm",
+    "Hoàng Minh Trí"
+  ],
+  "bugs": {
+    "url": "https://github.com/hoangtri239/claude-code-session-token-inspector/issues",
+    "email": "hoangtri239@gmail.com"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "trihmInspector.openPanel",
+        "title": "Open Session Inspector",
+        "category": "viettel.trihm"
+      },
+      {
+        "command": "trihmInspector.showPrompts",
+        "title": "Cost per Prompt",
+        "category": "viettel.trihm"
+      },
+      {
+        "command": "trihmInspector.refresh",
+        "title": "Refresh Sessions",
+        "category": "viettel.trihm"
+      },
+      {
+        "command": "trihmInspector.about",
+        "title": "About the Author",
+        "category": "viettel.trihm"
+      },
+      {
+        "command": "trihmInspector.contact",
+        "title": "Email the Author",
+        "category": "viettel.trihm"
+      }
+    ],
+    "configuration": {
+      "title": "Session Token Inspector · viettel.trihm",
+      "properties": {
+        "trihmInspector.scope": {
+          "type": "string",
+          "enum": [
+            "workspace",
+            "all"
+          ],
+          "enumDescriptions": [
+            "Only sessions of the open folder.",
+            "Sessions of every project."
+          ],
+          "default": "workspace",
+          "description": "Which Claude Code sessions to show."
+        },
+        "trihmInspector.warnTokens": {
+          "type": "number",
+          "default": 250000,
+          "description": "Context size that turns the status bar item yellow."
+        },
+        "trihmInspector.dangerTokens": {
+          "type": "number",
+          "default": 300000,
+          "description": "Context size that turns the status bar item red."
+        },
+        "trihmInspector.showMinutes": {
+          "type": "number",
+          "default": 180,
+          "description": "Hide sessions with no activity for longer than this many minutes."
+        },
+        "trihmInspector.maxSessions": {
+          "type": "number",
+          "default": 4,
+          "description": "Maximum number of sessions in the status bar."
+        },
+        "trihmInspector.projectsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Claude Code log folder. Empty = $CLAUDE_CONFIG_DIR/projects, or ~/.claude/projects."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoangtri239/claude-code-session-token-inspector.git"
+  },
+  "homepage": "https://github.com/hoangtri239/claude-code-session-token-inspector#readme",
+  "qna": "https://github.com/hoangtri239/claude-code-session-token-inspector/issues"
+}
